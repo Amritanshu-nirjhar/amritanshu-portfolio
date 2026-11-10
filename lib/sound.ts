@@ -7,7 +7,15 @@ let beat = 0;
 
 // Must be called from a click: browsers block audio until the user interacts.
 export function startSound() {
+  if (ctx) return; // the click can reach us more than once; one context is enough
   ctx = new AudioContext();
+  // Safari leaves a new context suspended unless it is resumed, and something plays, inside the click itself.
+  // The music only starts a second later, so play one silent sample now.
+  ctx.resume();
+  const wake = ctx.createBufferSource();
+  wake.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+  wake.connect(ctx.destination);
+  wake.start();
   out = ctx.createGain();
   out.gain.value = 0.8;
   out.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);

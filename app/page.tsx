@@ -1,3 +1,4 @@
+import DotText from "@/components/DotText";
 import Hero from "@/components/Hero";
 import Motion from "@/components/Motion";
 import { achievements, experience, profile, stack, stats } from "@/lib/data";
@@ -5,6 +6,11 @@ import { getProjects } from "@/lib/vercel";
 
 const screenshot = (url: string) =>
   `https://api.microlink.io/?url=${encodeURIComponent(url)}&screenshot=true&meta=false&embed=screenshot.url`;
+
+// One serif italic word per heading.
+function Em({ children }: { children: string }) {
+  return <em className="font-serif text-[1.12em] font-normal tracking-[-0.03em]">{children}</em>;
+}
 
 function Label({ n, children }: { n: string; children: string }) {
   return (
@@ -21,13 +27,14 @@ export default async function Home() {
     <main>
       <Motion />
       <nav className="fixed inset-x-0 top-0 z-40 flex items-center justify-between border-b border-white/5 bg-[#050505]/75 px-4 py-5 font-mono text-xs uppercase tracking-widest backdrop-blur-md md:px-10">
-        <a href="#top">{profile.name}</a>
+        <a href="#top" className="-my-3 py-3">{profile.name}</a>
+        {/* Same order as the page. Motion lights up the one on screen. */}
         <div className="flex gap-5 md:gap-8">
-          <a href="#work" className="hover:opacity-60">Work</a>
-          <a href="#about" className="hover:opacity-60">About</a>
-          <a href="#wins" className="hover:opacity-60">Wins</a>
-          <a href="#contact" className="hover:opacity-60">Contact</a>
+          {["About", "Work", "Wins", "Contact"].map((s) => (
+            <a key={s} href={`#${s.toLowerCase()}`} className="-my-3 py-3 transition-colors hover:text-lime-300">{s}</a>
+          ))}
         </div>
+        <div className="scroll-progress absolute inset-x-0 -bottom-px h-px bg-lime-300" />
       </nav>
 
       <Hero />
@@ -60,23 +67,23 @@ export default async function Home() {
 
       <section id="work" className="mx-auto max-w-6xl px-4 py-32 md:px-10 md:py-48">
         <Label n="02">Selected work</Label>
-        <h2 data-heading className="mb-16 text-5xl font-bold tracking-tighter md:text-8xl">Things I&apos;ve shipped</h2>
+        <h2 data-heading className="mb-16 text-5xl font-bold tracking-tighter md:text-8xl">Things I&apos;ve <Em>shipped</Em></h2>
         {/* Each card sticks a little lower than the last, so they pile up as you scroll. */}
         <div>
           {projects.map((p, i) => (
             <article
               key={p.name}
               data-stack
-              className="sticky mb-[10vh] flex h-[78vh] origin-top flex-col overflow-hidden rounded-3xl border border-white/10 bg-zinc-950 will-change-transform last:mb-0 md:grid md:grid-cols-[1.5fr_1fr]"
+              className="sticky mb-[28vh] flex h-[78vh] origin-top flex-col overflow-hidden rounded-3xl border border-white/10 bg-zinc-950 will-change-transform last:mb-0 md:grid md:grid-cols-[1.5fr_1fr]"
               style={{ top: `calc(6rem + ${i * 1.25}rem)` }}
             >
-              <a href={p.url} target="_blank" rel="noreferrer" className="group relative block min-h-0 flex-1 overflow-hidden bg-zinc-900">
+              <a href={p.url} target="_blank" rel="noreferrer" data-cursor="View ↗" className="group relative block min-h-0 flex-1 overflow-hidden bg-zinc-900">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.image ?? screenshot(p.url)} alt={`${p.name} preview`} decoding="async" className="absolute inset-0 size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105" />
               </a>
               <div className="flex flex-col justify-between gap-6 border-t border-white/10 p-6 md:border-l md:border-t-0 md:p-10">
                 <div>
-                  <p className="font-mono text-xs text-zinc-500">
+                  <p className="font-mono text-xs text-zinc-400">
                     <span className="text-lime-300">{String(i + 1).padStart(2, "0")}</span> / {String(projects.length).padStart(2, "0")}
                   </p>
                   <h3 className="mt-3 text-4xl font-bold tracking-tighter md:mt-6 md:text-6xl">{p.name}</h3>
@@ -90,7 +97,7 @@ export default async function Home() {
                   )}
                 </div>
                 <div className="flex gap-3">
-                  <a href={p.url} target="_blank" rel="noreferrer" className="rounded-full bg-lime-300 px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-black transition-transform hover:scale-105">
+                  <a href={p.url} target="_blank" rel="noreferrer" data-magnetic className="rounded-full bg-lime-300 px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-black transition-[scale] hover:scale-105">
                     Live site ↗
                   </a>
                   {p.repo && (
@@ -106,9 +113,9 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="wins" className="mx-auto max-w-6xl px-4 pb-32 md:px-10 md:pb-48">
+      <section id="wins" className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-32 md:px-10 md:pb-48">
         <Label n="03">Achievements</Label>
-        <h2 data-heading className="mb-16 text-5xl font-bold tracking-tighter md:text-8xl">Proof of work.</h2>
+        <h2 data-heading className="mb-16 text-5xl font-bold tracking-tighter md:text-8xl">Proof of <Em>work.</Em></h2>
         <div className="grid gap-6 md:grid-cols-6">
           {achievements.map((a, i) => (
             <article
@@ -130,7 +137,7 @@ export default async function Home() {
                 </p>
               </div>
               <div className="flex-1 border-t border-white/10 p-6">
-                <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">{a.org}</p>
+                <p className="font-mono text-xs uppercase tracking-widest text-zinc-400">{a.org}</p>
                 <h3 className={`mt-2 font-semibold tracking-tight transition-colors group-hover:text-lime-300 ${i === 0 ? "text-4xl md:text-5xl" : "text-2xl md:text-3xl"}`}>{a.title}</h3>
                 <p className="mt-2 max-w-md text-zinc-400">{a.text}</p>
               </div>
@@ -145,7 +152,7 @@ export default async function Home() {
           <div data-line className="absolute left-0 top-0 h-full w-px bg-gradient-to-b from-lime-300 via-lime-300/40 to-transparent" />
           {experience.map((e) => (
             <div key={e.when + e.role} data-reveal className="mb-16 last:mb-0">
-              <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">{e.when}</p>
+              <p className="font-mono text-xs uppercase tracking-widest text-zinc-400">{e.when}</p>
               <h3 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
                 {e.role} <span className="text-zinc-500">@ {e.org}</span>
               </h3>
@@ -163,7 +170,7 @@ export default async function Home() {
                 <span data-count={s.value}>{s.value}</span>
                 <span className="text-lime-300">{s.suffix}</span>
               </p>
-              <p className="mt-2 font-mono text-xs uppercase tracking-widest text-zinc-500">{s.label}</p>
+              <p className="mt-2 font-mono text-xs uppercase tracking-widest text-zinc-400">{s.label}</p>
             </div>
           ))}
         </div>
@@ -171,30 +178,37 @@ export default async function Home() {
 
       <section id="contact" className="relative overflow-hidden px-4 py-40 text-center md:px-10 md:py-56">
         <div className="glow absolute inset-0 -z-10" />
+        <DotText />
         <Label n="05">Contact</Label>
         <h2 data-heading className="text-6xl font-bold leading-[0.9] tracking-tighter md:text-[9vw]">
-          Let&apos;s build<br />something.
+          Let&apos;s build<br /><Em>something.</Em>
         </h2>
-        <a href={`mailto:${profile.email}`} className="mt-12 inline-block rounded-full bg-white px-8 py-4 font-medium text-black transition-transform hover:scale-105">
-          {profile.email}
+        {/* DotText spells this out of dots; the real letters only show without WebGL or with reduced motion. */}
+        <p className="mt-12">
+          <a data-dots href={`mailto:${profile.email}`} className="inline-block whitespace-nowrap font-mono text-[5.2vw] font-bold leading-normal text-lime-300">
+            {profile.email}
+          </a>
+        </p>
+        <a href={`mailto:${profile.email}`} data-magnetic className="mt-8 inline-block rounded-full bg-white px-8 py-4 font-medium text-black transition-[scale] hover:scale-105">
+          Say hello ↗
         </a>
         <p className="mt-4">
-          <a href={`mailto:${profile.altEmail}`} className="font-mono text-xs text-zinc-500 hover:text-white">{profile.altEmail}</a>
+          <a href={`mailto:${profile.altEmail}`} className="font-mono text-xs text-zinc-400 hover:text-white">{profile.altEmail}</a>
         </p>
         <div className="mt-10 flex justify-center gap-8 font-mono text-xs uppercase tracking-widest text-zinc-400">
           {profile.socials.map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="hover:text-white">{s.label}</a>
+            <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="-my-3 py-3 hover:text-white">{s.label}</a>
           ))}
-          <a href={profile.resume} className="hover:text-white">Resume</a>
+          <a href={profile.resume} className="-my-3 py-3 hover:text-white">Resume</a>
         </div>
       </section>
 
       <footer className="overflow-hidden px-4 pt-8 md:px-10">
-        <div className="flex justify-between font-mono text-xs uppercase tracking-widest text-zinc-600">
+        <div className="flex justify-between font-mono text-xs uppercase tracking-widest text-zinc-400">
           <span>© {profile.name}</span>
-          <a href="#top" className="hover:text-white">Back to top ↑</a>
+          <a href="#top" className="-my-3 py-3 hover:text-white">Back to top ↑</a>
         </div>
-        <p aria-hidden className="mt-6 whitespace-nowrap text-[16.4vw] font-bold leading-[0.75] tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_#3f3f46]">
+        <p aria-hidden className="pointer-events-none mt-6 whitespace-nowrap text-[16.4vw] font-bold leading-[0.75] tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_#3f3f46]">
           {profile.name.toUpperCase()}
         </p>
       </footer>

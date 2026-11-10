@@ -3,6 +3,7 @@
 @theme inline {
   --font-sans: var(--font-display);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-accent);
 }
 
 html {
@@ -14,6 +15,12 @@ html {
 body {
   font-family: var(--font-sans);
   overflow-x: hidden;
+}
+
+/* Keyboard users need to see where they are. */
+:focus-visible {
+  outline: 2px solid #c6f432;
+  outline-offset: 4px;
 }
 
 ::selection {
@@ -66,6 +73,40 @@ body {
   width: 64px;
   height: 64px;
   margin: -32px 0 0 -32px;
+}
+/* A link can name what a click does (data-cursor="View ↗"): the dot becomes a solid badge with that label. */
+.cursor::after {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 11px var(--font-geist-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #000;
+}
+.cursor[data-label]:not([data-label=""]) {
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  mix-blend-mode: normal;
+}
+
+/* Reading-progress line under the nav. Pure CSS; browsers without scroll timelines just don't show it. */
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    transform-origin: left;
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@supports not (animation-timeline: scroll()) {
+  .scroll-progress { display: none; }
+}
+@keyframes scroll-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 @media (pointer: coarse) {
   .cursor { display: none; }
