@@ -34,6 +34,7 @@ export type Project = {
 // With VERCEL_TOKEN every Vercel project is shown, and an entry here with the
 // same `name` as a Vercel project overrides its fields (description, tags, hide...).
 export const projects: Project[] = [
+  { name: "Vastram", description: "A storefront for hand-embroidered bandhgala vests, with a 3D vest that turns as you scroll its journey from the Himalaya to the Thar.", url: "https://vastram-five.vercel.app", image: "/projects/vastram.jpg", tags: ["Three.js", "GSAP", "WebGL"] },
   { name: "Odyssey", description: "A scroll-driven 3D journey from Earth to the event horizon of Sagittarius A*.", url: "https://odyssey-sable-nine.vercel.app", image: "/projects/odyssey.jpg", tags: ["Three.js", "GSAP", "WebGL"] },
   { name: "Lila Worlds", description: "Studio site for a Bengaluru team building playable worlds for Fortnite, Roblox and Meta Quest.", url: "https://lila-worlds.vercel.app", image: "/projects/lila-worlds.jpg", tags: ["Three.js", "GSAP"] },
   { name: "The Product Guys", description: "Five minutes of product management a day: short lessons, product teardowns and a library worth keeping.", url: "https://productguys.arthakram.in", image: "/projects/product-guys.jpg", tags: ["Next.js", "Three.js", "GSAP"] },
@@ -83,7 +84,7 @@ export const experience = [
 ];
 
 export const stats = [
-  { value: 4, suffix: "", label: "Projects live" },
+  { value: projects.length, suffix: "", label: "Projects live" },
   { value: 3, suffix: "", label: "Podium & top-5 finishes" },
   { value: 860, suffix: "", label: "Teams in my biggest hackathon" },
 ];

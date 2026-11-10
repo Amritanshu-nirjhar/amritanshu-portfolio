@@ -312,12 +312,16 @@ export default function Motion() {
         // 11.2–14.4s: the work. Each project wipes up over the last and fills the frame, slowly pushing in.
         const shots = q("[data-i=shot]");
         tl.set(q("[data-i=work]"), { opacity: 1 }, at(11.2));
+        // The scene is 8 beats long. Each project gets a whole number of them so every cut lands on the beat;
+        // spare beats go to the first projects, so the cuts speed up toward the end.
+        let t = 11.2;
         shots.forEach((shot, i) => {
-          const each = 3.2 / shots.length, t = 11.2 + i * each;
+          const each = (Math.floor(8 / shots.length) + (i < 8 % shots.length ? 1 : 0)) * 0.4;
           tl.call(() => sfx.hit(0.8), [], at(t))
             .fromTo(shot, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "expo.out", immediateRender: false }, at(t))
             .fromTo(shot.querySelector("img"), { scale: 1.3 }, { scale: 1.08, duration: each, ease: "power2.out", immediateRender: false }, at(t))
             .fromTo(shot.querySelectorAll("[data-i=shot-text] > *"), { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.4, ease: "expo.out", stagger: 0.05, immediateRender: false }, at(t + 0.1));
+          t += each;
         });
         tl.set(q("[data-i=work]"), { opacity: 0 }, at(14.4));
 
