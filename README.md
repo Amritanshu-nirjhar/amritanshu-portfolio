@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<h1 align="center">amritanshu.ts --build</h1>
+<p align="center">My portfolio: the projects I've shipped, hackathon results and Model UN, with a 3D dot-text hero.</p>
+<p align="center"><a href="https://amritanshu-portfolio-beryl.vercel.app"><img src="https://img.shields.io/badge/▶_VISIT-ff8c00?style=for-the-badge" alt="Visit"/></a></p>
 
-## Getting Started
+<a href="https://amritanshu-portfolio-beryl.vercel.app"><img src=".github/preview.jpg" width="100%" alt="Portfolio intro: BUILD SUCCESSFUL"/></a>
 
-First, run the development server:
+## How it works
+- **All content lives in [`lib/data.ts`](lib/data.ts):** profile, stack, projects, achievements, experience and stats.
+- **Projects can come from Vercel.** Set `VERCEL_TOKEN` (and `VERCEL_TEAM_ID` for a team) and every Vercel project is listed automatically. Entries in `data.ts` with the same name override a project's description or tags, or hide it.
+- **3D hero:** text drawn as particles with React Three Fiber.
+- **Intro:** a compile-style loader with optional sound.
 
+## Built with
+Next.js · React · TypeScript · React Three Fiber · drei · Three.js · GSAP · Lenis
+
+## Run it locally
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev    # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+<p align="center"><sub>Built by <a href="https://github.com/Amritanshu-nirjhar">Amritanshu Nirjhar</a> · more at the <a href="https://amritanshu-portfolio-beryl.vercel.app">portfolio ↗</a></sub></p>
