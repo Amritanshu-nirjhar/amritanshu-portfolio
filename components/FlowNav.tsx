@@ -15,7 +15,9 @@ const TABS = [
 ];
 const XS = [240, 390, 540, 690, 840];
 const BY = 600;
-const X0 = 96, Y0 = 520, CW = 888, CH = 280;
+const X0 = 96, Y0 = 540, CW = 888, CH = 200;
+// The bar: centre line BY, half-height 40 (a slim pill); its half-width grows from HW0 (closed) to 404 (open).
+const HW0 = 82;
 const ACC: [number, number, number][] = [
   [0.55, 0.4, 1],
   [0.2, 0.75, 1],
@@ -62,7 +64,7 @@ in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 // the full-window one, and a transparent page: outside the glass only its shadow and the light's glow are drawn.
 const FS = `#version 300 es
 precision highp float;
-uniform vec2 uRes;uniform float uDpr,uT,uK;uniform vec3 uB,uAcc,uTap;uniform float uSw;
+uniform vec2 uRes;uniform float uDpr,uT,uK;uniform vec3 uB,uAcc,uTap;uniform float uSw,uO;
 out vec4 o;
 const float TAU=6.2831853;
 float sq(float x){return x*x;}
@@ -71,12 +73,12 @@ float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2
 float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*noise(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.1;a*=.5;}return s;}
 float sdBox(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
-vec2 bead(){return vec2(uB.x,628.+uB.y*46.);}
+vec2 bead(){return vec2(uB.x,616.+uB.y*34.);}
 float shape(vec2 p){
- float bar=sdBox(p-vec2(540.,600.),vec2(404.,62.),46.);
+ float bar=sdBox(p-vec2(540.,600.),vec2(mix(${HW0}.,404.,uO),40.),40.);
  vec2 q=p-bead();float sx=uB.z;q.x/=sx;q.y*=mix(1.,sx,.35);
- float bd=(length(q)-46.)*min(1.,1./mix(1.,sx,.35));
- return smin(bar,bd,38.);}
+ float bd=(length(q)-34.)*min(1.,1./mix(1.,sx,.35))+(1.-uO)*90.;
+ return smin(bar,bd,28.);}
 vec3 bg(vec2 p){
  float ph=TAU*uT/8.;
  vec3 c=vec3(.012,.012,.018);
@@ -94,8 +96,8 @@ void main(){
  vec2 g=vec2(shape(p+vec2(e,0.))-d,shape(p+vec2(0.,e))-d)/e;
  float inM=smoothstep(.8,-.8,d);
  float sh=.45*exp(-max(d,0.)/22.)*(1.-inM);
- vec2 gd=p-vec2(uB.x,700.);
- vec3 glow=1.-exp(-uAcc*exp(-dot(gd,gd)/(2.*48.*48.))*.5*clamp(uB.y,0.,1.)*1.25);
+ vec2 gd=p-vec2(uB.x,676.);
+ vec3 glow=1.-exp(-uAcc*exp(-dot(gd,gd)/(2.*34.*34.))*.5*clamp(uB.y,0.,1.)*uO*1.25);
  vec3 glass=vec3(0.);
  if(inM>0.){
   float edge=exp(d/15.);
@@ -105,9 +107,9 @@ void main(){
   fr*=.25;
   glass=fr*.5+vec3(.03,.03,.04);
   glass+=fr*edge*.4;
-  vec2 b=bead();vec2 q=p-vec2(b.x,b.y-10.);
+  vec2 b=bead();vec2 q=p-vec2(b.x,b.y-8.);
   float l=length(q*vec2(1./uB.z,1.15));
-  glass+=uAcc*(exp(-l/78.)*.5+exp(-l/26.)*.55*uB.y)+vec3(1.)*exp(-l/12.)*.12*uB.y;
+  glass+=uAcc*(exp(-l/60.)*.5*mix(.35,1.,uO)+exp(-l/20.)*.55*uB.y*uO)+vec3(1.)*exp(-l/9.)*.12*uB.y*uO;
   float r=length(p-vec2(uTap.x,600.));
   glass+=(uAcc*.6+.2)*exp(-sq((r-20.-uTap.y*90.)/3.))*max(0.,1.-uTap.y/.45)*.22*step(0.,uTap.y);
   float rim=exp(-sq((d+1.3)/1.1));
@@ -117,9 +119,9 @@ void main(){
   glass+=(.5+.5*cos(ang*2.+p.x*.006+vec3(0.,2.1,4.2)))*rim*.16;
   float sx=136.+808.*uSw+(p.y-600.)*.7;
   glass+=vec3(1.)*exp(-sq((p.x-sx)/46.))*sin(3.14159*uSw)*.06;
-  glass+=vec3(1.)*.05*smoothstep(-30.,-4.,d)*clamp((600.-p.y)/62.,0.,1.);
-  vec2 s=p-(b+vec2(-14.,-20.)*uB.y);
-  glass+=vec3(1.)*exp(-dot(s*vec2(.6,1.4),s*vec2(.6,1.4))/60.)*.22*uB.y;
+  glass+=vec3(1.)*.05*smoothstep(-30.,-4.,d)*clamp((600.-p.y)/40.,0.,1.);
+  vec2 s=p-(b+vec2(-10.,8.)*uB.y);
+  glass+=vec3(1.)*exp(-dot(s*vec2(.6,1.4),s*vec2(.6,1.4))/60.)*.22*uB.y*uO;
   glass+=(h21(p)-.5)*.012;
   glass=1.-exp(-glass*1.25);
   glass+=(h21(p+fract(uT*7.))-.5)/255.;
@@ -140,13 +142,18 @@ const ICONS = [
 export default function FlowNav() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const pill = useRef<HTMLDivElement>(null);
   const icons = useRef<HTMLDivElement[]>([]);
   const labels = useRef<HTMLDivElement[]>([]);
   const [active, setActive] = useState(0);
+  const [open, setOpen] = useState(false);
+  const hovered = useRef(false);
+  const openRef = useRef(false);
+  useEffect(() => void (openRef.current = open), [open]);
   const go = useRef<(i: number, lock?: boolean) => void>(() => {});
 
   useEffect(() => {
-    const cv = canvas.current!, st = stage.current!;
+    const cv = canvas.current!, st = stage.current!, pl = pill.current!;
     const gl = cv.getContext("webgl2", { antialias: false, premultipliedAlpha: true });
     if (!gl) return; // no WebGL2: the tabs still work as plain links
     const DPR = Math.min(2, devicePixelRatio || 1);
@@ -170,13 +177,13 @@ export default function FlowNav() {
     gl.enableVertexAttribArray(al);
     gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
     const U = Object.fromEntries(
-      ["uRes", "uDpr", "uT", "uK", "uB", "uAcc", "uTap", "uSw"].map((n) => [n, gl.getUniformLocation(pr, n)]),
+      ["uRes", "uDpr", "uT", "uK", "uB", "uAcc", "uTap", "uSw", "uO"].map((n) => [n, gl.getUniformLocation(pr, n)]),
     );
     const strokes = icons.current.map((el) => [...el.querySelectorAll<SVGElement>("[pathLength]")]);
 
-    let k = 0.6;
+    let k = 0.45;
     const layout = () => {
-      k = Math.min(0.62, (innerWidth - 16) / CW);
+      k = Math.min(0.45, (innerWidth - 16) / CW);
       st.style.transform = `scale(${k})`;
       cv.style.width = `${CW * k}px`;
       cv.style.height = `${CH * k}px`;
@@ -200,7 +207,8 @@ export default function FlowNav() {
       } else pending = i;
     };
 
-    // Scroll spy: the last section whose top has passed the middle of the screen.
+    // Scroll spy: the last section whose top has passed the middle of the screen. Scrolling also folds the bar
+    // back up unless the mouse is on it.
     const spy = () => {
       let i = 0;
       TABS.forEach((t, j) => {
@@ -208,13 +216,18 @@ export default function FlowNav() {
         if (el && el.getBoundingClientRect().top < innerHeight * 0.5) i = j;
       });
       go.current(i);
+      if (openRef.current && !hovered.current && !st.contains(document.activeElement)) setOpen(false);
     };
     addEventListener("scroll", spy, { passive: true });
     spy();
 
-    let raf = 0;
+    let raf = 0, o = 0, prev = performance.now() / 1000;
     const frame = () => {
-      const now = performance.now() / 1000 - t0;
+      const wall = performance.now() / 1000, now = wall - t0;
+      // ease the bar open / closed (instant with reduced motion)
+      const target = openRef.current ? 1 : 0;
+      o = reduce ? target : o + (target - o) * (1 - Math.exp(-(wall - prev) * 11));
+      prev = wall;
       const last = moves[0];
       if (pending !== null && (!last || now >= last.ts + last.d)) {
         if (pending !== cur) {
@@ -234,20 +247,28 @@ export default function FlowNav() {
       gl.uniform3fv(U.uAcc, s.acc);
       gl.uniform3f(U.uTap, s.tap[0], s.tap[1], 0);
       gl.uniform1f(U.uSw, s.sw);
+      gl.uniform1f(U.uO, o);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      // the blurred backdrop (and hover zone) follows the bar's width
+      const hw = lerp(HW0, 404, o);
+      pl.style.left = `${540 - hw - X0}px`;
+      pl.style.width = `${hw * 2}px`;
       icons.current.forEach((el, i) => {
-        const w = Math.pow(clamp(1 - Math.abs(s.x - XS[i]) / 96), 1.5), a = w * clamp(s.rise);
-        el.style.transform = `translate(${XS[i] - 22 - X0}px,${BY - 22 + 72 * a - Y0}px) scale(${1 + 0.1 * a})`;
-        el.style.opacity = String(lerp(0.34, 1, clamp(a * 1.3)));
+        // an icon shows once the opening bar reaches it
+        const vis = clamp((hw - 30 - Math.abs(XS[i] - 540)) / 30);
+        const w = Math.pow(clamp(1 - Math.abs(s.x - XS[i]) / 96), 1.5), a = w * clamp(s.rise) * o;
+        el.style.transform = `translate(${XS[i] - 22 - X0}px,${BY - 22 + 50 * a - Y0}px) scale(${0.8 + 0.1 * a})`;
+        el.style.opacity = String(lerp(0.34, 1, clamp(a * 1.3)) * vis);
         const d = i === s.cur ? s.draw : 1;
         strokes[i].forEach((q) => (q.style.strokeDashoffset = String(1 - d)));
         const lb = labels.current[i], la = Math.pow(clamp((a - 0.55) / 0.45), 1.5);
-        lb.style.opacity = String(la * 0.9);
-        lb.style.transform = `translate(${XS[i] - 70 - X0}px,${BY - 12 + 10 * (1 - la) - Y0}px)`;
+        lb.style.opacity = String(la * 0.9 * vis);
+        lb.style.transform = `translate(${XS[i] - 70 - X0}px,${BY - 13 + 10 * (1 - la) - Y0}px)`;
         lb.style.filter = `blur(${(1 - la) * 5}px)`;
       });
+      st.style.setProperty("--closed", String(clamp(1 - o * 3)));
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
@@ -264,18 +285,41 @@ export default function FlowNav() {
   }, []);
 
   return (
-    <header className="pointer-events-none fixed left-1/2 top-0 z-40 -translate-x-1/2">
-      <canvas ref={canvas} aria-hidden className="block" style={{ width: CW * 0.6, height: CH * 0.6 }} />
-      <div ref={stage} className="absolute left-0 top-0 origin-top-left" style={{ width: CW, height: CH, transform: "scale(0.6)" }}>
-        {/* the page behind the bar, blurred: the shader's glass is slightly see-through */}
-        <div className="absolute rounded-[46px] backdrop-blur-xl" style={{ left: 136 - X0, top: 538 - Y0, width: 808, height: 124 }} />
+    <header
+      className="pointer-events-none fixed left-1/2 top-0 z-40 -translate-x-1/2"
+      onPointerEnter={(e) => {
+        if (e.pointerType !== "mouse") return;
+        hovered.current = true;
+        setOpen(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType !== "mouse") return;
+        hovered.current = false;
+        setOpen(false);
+      }}
+      onFocus={() => setOpen(true)}
+      onBlur={(e) => !hovered.current && !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
+    >
+      <canvas ref={canvas} aria-hidden className="block" style={{ width: CW * 0.45, height: CH * 0.45 }} />
+      <div ref={stage} className="absolute left-0 top-0 origin-top-left" style={{ width: CW, height: CH, transform: "scale(0.45)" }}>
+        {/* the page behind the bar, blurred; also the hover zone, and on touch a tap here opens the bar */}
+        <div
+          ref={pill}
+          onClick={() => setOpen(true)}
+          className="pointer-events-auto absolute cursor-pointer rounded-[40px] backdrop-blur-xl"
+          style={{ left: 540 - HW0 - X0, top: BY - 40 - Y0, width: HW0 * 2, height: 80 }}
+        />
+        {/* closed: the current section's name */}
+        <div aria-hidden className="absolute text-center font-mono text-[26px] uppercase leading-[80px] tracking-[0.2em] text-white/90" style={{ left: 540 - HW0 - X0, top: BY - 40 - Y0, width: HW0 * 2, opacity: "var(--closed, 1)" }}>
+          {TABS[active].name}
+        </div>
         {TABS.map((t, i) => (
           <div key={t.id} ref={(el) => void (labels.current[i] = el!)} aria-hidden className="absolute left-0 top-0 w-[140px] text-center font-mono text-[22px] uppercase tracking-widest text-white opacity-0">
             {t.name}
           </div>
         ))}
         {ICONS.map((icon, i) => (
-          <div key={TABS[i].id} ref={(el) => void (icons.current[i] = el!)} aria-hidden className="absolute left-0 top-0 size-11 text-white opacity-35 [&_svg]:size-11 [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:[stroke-linecap:round] [&_svg]:[stroke-linejoin:round] [&_svg]:[stroke-width:2.4]" style={{ transform: `translate(${XS[i] - 22 - X0}px,${BY - 22 - Y0}px)` }}>
+          <div key={TABS[i].id} ref={(el) => void (icons.current[i] = el!)} aria-hidden className="absolute left-0 top-0 size-11 text-white opacity-0 [&_svg]:size-11 [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:[stroke-linecap:round] [&_svg]:[stroke-linejoin:round] [&_svg]:[stroke-width:2.4]">
             {icon}
           </div>
         ))}
@@ -284,10 +328,13 @@ export default function FlowNav() {
             <a
               key={t.id}
               href={`#${t.id}`}
-              onClick={() => go.current(i, true)}
+              onClick={() => {
+                go.current(i, true);
+                if (!hovered.current) setTimeout(() => setOpen(false), 900); // touch: fold up after the tap
+              }}
               aria-current={active === i ? "true" : undefined}
-              className="pointer-events-auto absolute rounded-[46px] text-transparent outline-none focus-visible:shadow-[inset_0_0_0_2px_rgba(255,255,255,0.35)]"
-              style={{ left: XS[i] - 75 - X0, top: 538 - Y0, width: 150, height: 124 }}
+              className={`absolute rounded-[40px] text-transparent outline-none focus-visible:shadow-[inset_0_0_0_2px_rgba(255,255,255,0.35)] ${open ? "pointer-events-auto" : ""}`}
+              style={{ left: XS[i] - 75 - X0, top: BY - 40 - Y0, width: 150, height: 80 }}
             >
               {t.name}
             </a>
