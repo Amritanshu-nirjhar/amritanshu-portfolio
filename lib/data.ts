@@ -34,7 +34,8 @@ export type Project = {
 // With VERCEL_TOKEN every Vercel project is shown, and an entry here with the
 // same `name` as a Vercel project overrides its fields (description, tags, hide...).
 export const projects: Project[] = [
-  { name: "Vastram", description: "A storefront for hand-embroidered bandhgala vests, with a 3D vest that turns as you scroll its journey from the Himalaya to the Thar.", url: "https://vastram-five.vercel.app", image: "/projects/vastram.jpg", tags: ["Three.js", "GSAP", "WebGL"] },
+  { name: "East Vest", description: "Outerwear label joining the bandhgala collar and the mountain zip in one wool vest, with a 3D vest you can drag to turn and recolour.", url: "https://east-vest-outerwear.vercel.app", image: "/projects/east-vest.jpg", tags: ["Three.js", "GSAP", "WebGL"] },
+  { name: "The Course of Empire", description: "Thomas Cole's paintings as one scroll: three canvases, one city, its whole life from rise to ruin.", url: "https://course-of-empire-silk.vercel.app", image: "/projects/course-of-empire.jpg", tags: ["React", "Canvas", "Vite"] },
   { name: "Odyssey", description: "A scroll-driven 3D journey from Earth to the event horizon of Sagittarius A*.", url: "https://odyssey-sable-nine.vercel.app", image: "/projects/odyssey.jpg", tags: ["Three.js", "GSAP", "WebGL"] },
   { name: "Lila Worlds", description: "Studio site for a Bengaluru team building playable worlds for Fortnite, Roblox and Meta Quest.", url: "https://lila-worlds.vercel.app", image: "/projects/lila-worlds.jpg", tags: ["Three.js", "GSAP"] },
   { name: "The Product Guys", description: "Five minutes of product management a day: short lessons, product teardowns and a library worth keeping.", url: "https://productguys.arthakram.in", image: "/projects/product-guys.jpg", tags: ["Next.js", "Three.js", "GSAP"] },
