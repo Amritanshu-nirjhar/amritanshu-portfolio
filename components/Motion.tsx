@@ -134,7 +134,7 @@ function drawField(cv: HTMLCanvasElement, t: number) {
 
 // Drives every animation on the page via data attributes, so sections stay server components:
 // data-hero-title, data-fade, data-heading, data-reveal, data-scrub-words, data-count, data-line, data-magnetic, data-cursor
-// Also renders the preloader and the ~20s cinematic intro that plays once per session.
+// Also renders the preloader and the ~20s cinematic intro that plays on the first visit only.
 export default function Motion() {
   useEffect(() => {
     const loader = document.getElementById("loader")!;
@@ -156,7 +156,7 @@ export default function Motion() {
       let seen = false;
       let playing = false; // intro on screen: the custom cursor would sit on top of it, right where "Enter" was clicked
       try {
-        seen = sessionStorage.getItem("intro") === "1";
+        seen = localStorage.getItem("intro") === "1"; // the full intro plays on a first visit only
       } catch {}
 
       const count = { v: 0 };
@@ -355,7 +355,7 @@ export default function Motion() {
             stopSound();
             playing = false;
             try {
-              sessionStorage.setItem("intro", "1");
+              localStorage.setItem("intro", "1");
             } catch {}
           });
 
@@ -423,6 +423,24 @@ export default function Motion() {
           .to(card.querySelector("[data-dim]"), { opacity: 0.65, ease: "none" }, 0);
       });
 
+      // The work section takes on the colour of the card coming up (the --tint glow in globals.css).
+      const work = document.getElementById("work");
+      const tint = (el?: HTMLElement) => work?.style.setProperty("--tint", el?.dataset.color ?? "#bef264");
+      stackCards.forEach((card, i) => {
+        ScrollTrigger.create({ trigger: card, start: "top 60%", onEnter: () => tint(card), onLeaveBack: () => tint(stackCards[i - 1]) });
+      });
+
+      // Project clips play only while their card is on screen.
+      const clips = new IntersectionObserver(
+        (entries) => entries.forEach(({ target, isIntersecting }) => {
+          const v = target as HTMLVideoElement;
+          if (isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        }),
+        { threshold: 0.25 },
+      );
+      document.querySelectorAll("[data-clip]").forEach((v) => clips.observe(v));
+
       ScrollTrigger.batch("[data-reveal]", {
         start: "top 88%",
         once: true,
@@ -449,6 +467,7 @@ export default function Motion() {
       });
 
       return () => {
+        clips.disconnect();
         window.removeEventListener("pointermove", move);
         gsap.ticker.remove(raf);
         lenis.destroy();

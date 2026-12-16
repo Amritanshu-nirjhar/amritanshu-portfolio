@@ -18,12 +18,13 @@ const BY = 600;
 const X0 = 96, Y0 = 540, CW = 888, CH = 200;
 // The bar: centre line BY, half-height 40 (a slim pill); its half-width grows from HW0 (closed) to 404 (open).
 const HW0 = 82;
+// Each tab's light, kept in the site's lime family: Home lime, About green, Work yellow, Wins gold, Contact mint.
 const ACC: [number, number, number][] = [
-  [0.55, 0.4, 1],
-  [0.2, 0.75, 1],
-  [1, 0.62, 0.2],
-  [1, 0.32, 0.6],
-  [0.3, 1, 0.7],
+  [0.78, 0.96, 0.2],
+  [0.42, 0.95, 0.4],
+  [0.98, 0.9, 0.25],
+  [1, 0.7, 0.2],
+  [0.3, 0.95, 0.72],
 ];
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -257,7 +258,7 @@ export default function FlowNav() {
       pl.style.width = `${hw * 2}px`;
       icons.current.forEach((el, i) => {
         // an icon shows once the opening bar reaches it
-        const vis = clamp((hw - 30 - Math.abs(XS[i] - 540)) / 30);
+        const vis = clamp((hw - 30 - Math.abs(XS[i] - 540)) / 30) * clamp(o * 3 - 0.5); // hidden while closed
         const w = Math.pow(clamp(1 - Math.abs(s.x - XS[i]) / 96), 1.5), a = w * clamp(s.rise) * o;
         el.style.transform = `translate(${XS[i] - 22 - X0}px,${BY - 22 + 50 * a - Y0}px) scale(${0.8 + 0.1 * a})`;
         el.style.opacity = String(lerp(0.34, 1, clamp(a * 1.3)) * vis);

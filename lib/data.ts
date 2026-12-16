@@ -26,21 +26,26 @@ export type Project = {
   repo?: string;
   tags?: string[];
   image?: string; // optional screenshot; defaults to a live screenshot of `url`
+  video?: string; // optional short silent loop; the screenshot is its poster
   hide?: boolean; // hide a project pulled from Vercel
+  year?: string;
+  role?: string;
+  stat?: [value: string, label: string]; // the one number that sums the project up
+  color?: string; // the project's own colour: tints its card as it comes up
 };
 
 // Without VERCEL_TOKEN this list is shown as-is.
 // With VERCEL_TOKEN every Vercel project is shown, and an entry here with the
 // same `name` as a Vercel project overrides its fields (description, tags, hide...).
 export const projects: Project[] = [
-  { name: "East Vest", description: "Outerwear label joining the bandhgala collar and the mountain zip in one wool vest, with a 3D vest you can drag to turn and recolour.", url: "https://east-vest-outerwear.vercel.app", image: "/projects/east-vest.jpg", tags: ["Three.js", "GSAP", "WebGL"] },
-  { name: "The Course of Empire", description: "Thomas Cole's paintings as one scroll: three canvases, one city, its whole life from rise to ruin.", url: "https://course-of-empire-silk.vercel.app", image: "/projects/course-of-empire.jpg", tags: ["React", "Canvas", "Vite"] },
-  { name: "Mirror City", description: "A 3D digital twin of Sumida, Tokyo, built from open public data: every building, its flood and quake hazard, and simulations for floods, evacuation, transit and rooftop solar.", url: "https://mirror-city-delta.vercel.app", image: "/projects/mirror-city.jpg", tags: ["React", "CesiumJS", "Python"] },
-  { name: "Pergamon", description: "The infinite shelf: a scroll-driven 3D library of 29 books that changed how we think, with the classics free to read in your browser.", url: "https://pergamon-beta.vercel.app", image: "/projects/pergamon.jpg", tags: ["Three.js", "GLSL", "GSAP"] },
-  { name: "Odyssey", description: "A scroll-driven 3D journey from Earth to the event horizon of Sagittarius A*.", url: "https://odyssey-sable-nine.vercel.app", image: "/projects/odyssey.jpg", tags: ["Three.js", "GSAP", "WebGL"] },
-  { name: "Lila Worlds", description: "Studio site for a Bengaluru team building playable worlds for Fortnite, Roblox and Meta Quest.", url: "https://lila-worlds.vercel.app", image: "/projects/lila-worlds.jpg", tags: ["Three.js", "GSAP"] },
-  { name: "The Product Guys", description: "Five minutes of product management a day: short lessons, product teardowns and a library worth keeping.", url: "https://productguys.arthakram.in", image: "/projects/product-guys.jpg", tags: ["Next.js", "Three.js", "GSAP"] },
-  { name: "Zero", description: "Learn. Build. Get hired.", url: "https://zero-pink-sigma.vercel.app", image: "/projects/zero.jpg", tags: ["Next.js"] },
+  { name: "East Vest", description: "Outerwear label joining the bandhgala collar and the mountain zip in one wool vest, with a 3D vest you can drag to turn and recolour.", url: "https://east-vest-outerwear.vercel.app", image: "/projects/east-vest.jpg", video: "/projects/east-vest.mp4", tags: ["Three.js", "GSAP", "WebGL"], year: "Dec 2026", role: "Design & 3D development", stat: ["8", "vests in Collection 01"], color: "#a8c6a4" },
+  { name: "The Course of Empire", description: "Thomas Cole's paintings as one scroll: three canvases, one city, its whole life from rise to ruin.", url: "https://course-of-empire-silk.vercel.app", image: "/projects/course-of-empire.jpg", video: "/projects/course-of-empire.mp4", tags: ["React", "Canvas", "Vite"], year: "Dec 2026", role: "Design & development", stat: ["3", "paintings, one scroll"], color: "#e0b860" },
+  { name: "Mirror City", description: "A 3D digital twin of Sumida, Tokyo, built from open public data: every building, its flood and quake hazard, and simulations for floods, evacuation, transit and rooftop solar.", url: "https://mirror-city-delta.vercel.app", image: "/projects/mirror-city.jpg", video: "/projects/mirror-city.mp4", tags: ["React", "CesiumJS", "Python"], year: "Nov 2026", role: "Data, 3D & full stack", stat: ["4", "city simulations on open data"], color: "#7fa8ff" },
+  { name: "Pergamon", description: "The infinite shelf: a scroll-driven 3D library of 29 books that changed how we think, with the classics free to read in your browser.", url: "https://pergamon-beta.vercel.app", image: "/projects/pergamon.jpg", video: "/projects/pergamon.mp4", tags: ["Three.js", "GLSL", "GSAP"], year: "Nov 2026", role: "Design & 3D development", stat: ["29", "books on the shelf"], color: "#e48a4e" },
+  { name: "Odyssey", description: "A scroll-driven 3D journey from Earth to the event horizon of Sagittarius A*.", url: "https://odyssey-sable-nine.vercel.app", image: "/projects/odyssey.jpg", video: "/projects/odyssey.mp4", tags: ["Three.js", "GSAP", "WebGL"], year: "Sep 2026", role: "Design & 3D development", stat: ["26,000", "light-years, one scroll"], color: "#6fa8ff" },
+  { name: "Lila Worlds", description: "Studio site for a Bengaluru team building playable worlds for Fortnite, Roblox and Meta Quest.", url: "https://lila-worlds.vercel.app", image: "/projects/lila-worlds.jpg", video: "/projects/lila-worlds.mp4", tags: ["Three.js", "GSAP"], year: "Oct 2026", role: "Studio site, design & build", stat: ["3", "platforms: Fortnite, Roblox, Quest"], color: "#c9c9d4" },
+  { name: "The Product Guys", description: "Five minutes of product management a day: short lessons, product teardowns and a library worth keeping.", url: "https://productguys.arthakram.in", image: "/projects/product-guys.jpg", video: "/projects/product-guys.mp4", tags: ["Next.js", "Three.js", "GSAP"], year: "Nov 2026", role: "Product, design & build", stat: ["5", "minutes of product a day"], color: "#ff7a3d" },
+  { name: "Zero", description: "Learn. Build. Get hired. A career platform concept: pick a role, ship real-world projects, get matched with jobs.", url: "https://zero-pink-sigma.vercel.app", image: "/projects/zero.jpg", video: "/projects/zero.mp4", tags: ["Next.js"], year: "Oct 2026", role: "Product concept & build", stat: ["6", "career tracks"], color: "#4fbf86" },
 ];
 
 export const achievements = [

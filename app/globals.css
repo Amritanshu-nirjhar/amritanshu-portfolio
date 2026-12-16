@@ -187,3 +187,23 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .glitch::before, .glitch::after { animation: none; }
 }
+
+/* Work section: a glow in the colour of the project card on screen. Registered so the colour cross-fades. */
+@property --tint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #bef264;
+}
+.work-tint {
+  position: relative;
+  transition: --tint 0.9s ease;
+}
+.work-tint::before {
+  content: "";
+  position: absolute;
+  inset: 0 -30vw;
+  z-index: -1;
+  pointer-events: none;
+  /* fixed: the glow stays centred on the screen while the tall section scrolls past */
+  background: radial-gradient(60% 50% at 50% 60%, color-mix(in srgb, var(--tint) 16%, transparent), transparent 70%) fixed;
+}

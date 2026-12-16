@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import DotText from "@/components/DotText";
 import FlowNav from "@/components/FlowNav";
 import Hero from "@/components/Hero";
@@ -58,7 +59,8 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="work" className="mx-auto max-w-6xl px-4 py-32 md:px-10 md:py-48">
+      {/* --tint follows the project card on screen (Motion sets it), so the whole section takes on its colour. */}
+      <section id="work" className="work-tint mx-auto max-w-6xl px-4 py-32 md:px-10 md:py-48">
         <Label n="02">Selected work</Label>
         <h2 data-heading className="mb-16 text-5xl font-bold tracking-tighter md:text-8xl">Things I&apos;ve <Em>shipped</Em></h2>
         {/* Each card sticks a little lower than the last, so they pile up as you scroll. */}
@@ -67,12 +69,18 @@ export default async function Home() {
             <article
               key={p.name}
               data-stack
+              data-color={p.color}
               className="sticky mb-[28vh] flex h-[78vh] origin-top flex-col overflow-hidden rounded-3xl border border-white/10 bg-zinc-950 will-change-transform last:mb-0 md:grid md:grid-cols-[1.5fr_1fr]"
-              style={{ top: `calc(6rem + ${i * 0.9}rem)` }}
+              style={{ top: `calc(6rem + ${i * 0.9}rem)`, "--c": p.color ?? "#bef264" } as CSSProperties}
             >
               <a href={p.url} target="_blank" rel="noreferrer" data-cursor="View ↗" className="group relative block min-h-0 flex-1 overflow-hidden bg-zinc-900">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.image ?? screenshot(p.url)} alt={`${p.name} preview`} decoding="async" className="absolute inset-0 size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105" />
+                {p.video ? (
+                  // Plays only while the card is on screen (Motion); the screenshot shows until then.
+                  <video data-clip src={p.video} poster={p.image} muted loop playsInline preload="none" aria-label={`${p.name} preview`} className="absolute inset-0 size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105" />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={p.image ?? screenshot(p.url)} alt={`${p.name} preview`} decoding="async" className="absolute inset-0 size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105" />
+                )}
                 {!!p.tags?.length && (
                   <ul className="absolute bottom-4 left-4 flex flex-wrap gap-2 md:bottom-6 md:left-6">
                     {p.tags.map((t) => (
@@ -81,15 +89,29 @@ export default async function Home() {
                   </ul>
                 )}
               </a>
-              <div className="flex flex-col justify-between gap-6 border-t border-white/10 p-6 md:border-l md:border-t-0 md:p-10">
-                <div>
+              <div className="relative flex flex-col justify-between gap-6 overflow-hidden border-t border-white/10 p-6 md:border-l md:border-t-0 md:p-10">
+                {/* the project's own colour, glowing up from the corner of its panel */}
+                <div aria-hidden className="pointer-events-none absolute -bottom-1/3 -right-1/3 size-[90%] rounded-full opacity-25 blur-3xl" style={{ background: "var(--c)" }} />
+                <div className="relative">
                   <p className="font-mono text-xs text-zinc-400">
-                    <span className="text-lime-300">{String(i + 1).padStart(2, "0")}</span> / {String(projects.length).padStart(2, "0")}
+                    <span style={{ color: "var(--c)" }}>{String(i + 1).padStart(2, "0")}</span> / {String(projects.length).padStart(2, "0")}
                   </p>
                   <h3 className="mt-3 text-4xl font-bold tracking-tighter md:mt-6 md:text-6xl">{p.name}</h3>
                   <p className="mt-3 text-zinc-400 md:mt-4 md:text-lg">{p.description ?? new URL(p.url).host}</p>
                 </div>
-                <div className="flex gap-3">
+                {p.stat && (
+                  <div className="relative">
+                    <p className="flex items-baseline gap-3">
+                      <span className="text-5xl font-bold tracking-tighter md:text-6xl" style={{ color: "var(--c)" }}>{p.stat[0]}</span>
+                      <span className="font-mono text-xs uppercase tracking-widest text-zinc-400">{p.stat[1]}</span>
+                    </p>
+                    <dl className="mt-6 hidden grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t border-white/10 pt-6 font-mono text-xs uppercase tracking-widest md:grid">
+                      <dt className="text-zinc-500">Year</dt><dd className="text-zinc-200">{p.year}</dd>
+                      <dt className="text-zinc-500">Role</dt><dd className="text-zinc-200">{p.role}</dd>
+                    </dl>
+                  </div>
+                )}
+                <div className="relative flex gap-3">
                   <a href={p.url} target="_blank" rel="noreferrer" data-magnetic className="rounded-full bg-lime-300 px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-black transition-[scale] hover:scale-105">
                     Live site ↗
                   </a>
