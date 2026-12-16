@@ -4,14 +4,13 @@ export const profile = {
   name: "Amritanshu",
   role: "CSE Student & Developer",
   tagline: "I build fast, good-looking things for the web.",
-  bio: "I'm a CSE student at Newton School of Technology, Rishihood University. I build 3D web experiences people remember, chair Model UN committees, and placed 4th out of 860 teams at a national hackathon in my first semester.",
+  bio: "I'm a CSE student at Newton School of Technology, Rishihood University. I build 3D web experiences people remember, chair Model UN committees, and placed 4th out of 860 teams at a national hackathon in my first year.",
   email: "amritanshu.nirjhar@gmail.com",
   altEmail: "amritanshu.n26025@nst.rishihood.edu.in",
   resume: "/resume.pdf", // TODO: drop your resume in /public
   socials: [
-    { label: "GitHub", href: "https://github.com/" }, // TODO
-    { label: "LinkedIn", href: "https://linkedin.com/in/" }, // TODO
-    { label: "X", href: "https://x.com/" }, // TODO
+    { label: "GitHub", href: "https://github.com/Amritanshu-nirjhar" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/amritanshu-nirjhar-737bb0325/" },
   ],
 };
 
@@ -36,6 +35,8 @@ export type Project = {
 export const projects: Project[] = [
   { name: "East Vest", description: "Outerwear label joining the bandhgala collar and the mountain zip in one wool vest, with a 3D vest you can drag to turn and recolour.", url: "https://east-vest-outerwear.vercel.app", image: "/projects/east-vest.jpg", tags: ["Three.js", "GSAP", "WebGL"] },
   { name: "The Course of Empire", description: "Thomas Cole's paintings as one scroll: three canvases, one city, its whole life from rise to ruin.", url: "https://course-of-empire-silk.vercel.app", image: "/projects/course-of-empire.jpg", tags: ["React", "Canvas", "Vite"] },
+  { name: "Mirror City", description: "A 3D digital twin of Sumida, Tokyo, built from open public data: every building, its flood and quake hazard, and simulations for floods, evacuation, transit and rooftop solar.", url: "https://mirror-city-delta.vercel.app", image: "/projects/mirror-city.jpg", tags: ["React", "CesiumJS", "Python"] },
+  { name: "Pergamon", description: "The infinite shelf: a scroll-driven 3D library of 29 books that changed how we think, with the classics free to read in your browser.", url: "https://pergamon-beta.vercel.app", image: "/projects/pergamon.jpg", tags: ["Three.js", "GLSL", "GSAP"] },
   { name: "Odyssey", description: "A scroll-driven 3D journey from Earth to the event horizon of Sagittarius A*.", url: "https://odyssey-sable-nine.vercel.app", image: "/projects/odyssey.jpg", tags: ["Three.js", "GSAP", "WebGL"] },
   { name: "Lila Worlds", description: "Studio site for a Bengaluru team building playable worlds for Fortnite, Roblox and Meta Quest.", url: "https://lila-worlds.vercel.app", image: "/projects/lila-worlds.jpg", tags: ["Three.js", "GSAP"] },
   { name: "The Product Guys", description: "Five minutes of product management a day: short lessons, product teardowns and a library worth keeping.", url: "https://productguys.arthakram.in", image: "/projects/product-guys.jpg", tags: ["Next.js", "Three.js", "GSAP"] },
@@ -80,7 +81,7 @@ export const achievements = [
 
 export const experience = [
   { when: "2026 — Now", role: "CSE Student", org: "Newton School of Technology, Rishihood University", text: "Studying CSE while shipping real products on the side." },
-  { when: "2026", role: "Hackathon & product circuit", org: "IEEE · NSUT · BITS Pilani", text: "A podium at an 860-team national hackathon, a first place at NSUT and a top 5 at BITS Pilani, in my first semester." },
+  { when: "2026", role: "Hackathon & product circuit", org: "IEEE · NSUT · BITS Pilani", text: "A podium at an 860-team national hackathon, a first place at NSUT and a top 5 at BITS Pilani, in my first year." },
   { when: "2024 — Now", role: "Chairperson & Executive Board", org: "Model United Nations circuit", text: "Chairing committees like UNCSW and WHO: running debate, keeping order and judging delegates." },
 ];
 

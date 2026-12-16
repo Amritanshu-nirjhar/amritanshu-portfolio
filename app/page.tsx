@@ -1,4 +1,5 @@
 import DotText from "@/components/DotText";
+import FlowNav from "@/components/FlowNav";
 import Hero from "@/components/Hero";
 import Motion from "@/components/Motion";
 import { achievements, experience, profile, stack, stats } from "@/lib/data";
@@ -26,16 +27,8 @@ export default async function Home() {
   return (
     <main>
       <Motion />
-      <nav className="glass fixed inset-x-3 top-3 z-40 mx-auto flex max-w-5xl items-center justify-between overflow-hidden rounded-full px-5 py-4 font-mono text-xs uppercase tracking-widest md:top-5 md:px-8">
-        <a href="#top" className="-my-3 py-3">{profile.name}</a>
-        {/* Same order as the page. Motion lights up the one on screen. */}
-        <div className="flex gap-5 md:gap-8">
-          {["About", "Work", "Wins", "Contact"].map((s) => (
-            <a key={s} href={`#${s.toLowerCase()}`} className="-my-3 py-3 transition-colors hover:text-lime-300">{s}</a>
-          ))}
-        </div>
-        <div className="scroll-progress absolute inset-x-0 -bottom-px h-px bg-lime-300" />
-      </nav>
+      <FlowNav />
+      <div className="scroll-progress fixed inset-x-0 top-0 z-50 h-px bg-lime-300" />
 
       <Hero />
 
@@ -75,7 +68,7 @@ export default async function Home() {
               key={p.name}
               data-stack
               className="sticky mb-[28vh] flex h-[78vh] origin-top flex-col overflow-hidden rounded-3xl border border-white/10 bg-zinc-950 will-change-transform last:mb-0 md:grid md:grid-cols-[1.5fr_1fr]"
-              style={{ top: `calc(6rem + ${i * 1.25}rem)` }}
+              style={{ top: `calc(6rem + ${i * 0.9}rem)` }}
             >
               <a href={p.url} target="_blank" rel="noreferrer" data-cursor="View ↗" className="group relative block min-h-0 flex-1 overflow-hidden bg-zinc-900">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

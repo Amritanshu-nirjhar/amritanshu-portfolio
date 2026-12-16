@@ -407,12 +407,6 @@ export default function Motion() {
           });
         });
 
-      // The nav link of the section on screen lights up.
-      gsap.utils.toArray<HTMLAnchorElement>("nav a[href^='#']").forEach((link) => {
-        const section = link.hash === "#top" ? null : document.querySelector(link.hash);
-        if (section) ScrollTrigger.create({ trigger: section, start: "top 55%", end: "bottom 55%", onToggle: (self) => link.classList.toggle("text-lime-300", self.isActive) });
-      });
-
       gsap.utils.toArray<HTMLElement>("[data-heading]").forEach((el) => {
         const split = SplitText.create(el, { type: "lines", mask: "lines" });
         gsap.from(split.lines, { yPercent: 100, duration: 1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 85%" } });

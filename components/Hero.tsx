@@ -11,7 +11,7 @@ export default function Hero() {
       <Scene />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-[#050505] to-transparent" />
 
-      <div className="pointer-events-none relative z-10 grid gap-6 border-t border-white/15 pt-5 font-mono text-xs uppercase tracking-widest text-zinc-400 md:grid-cols-3">
+      <div className="glass pointer-events-none relative z-10 grid gap-6 rounded-2xl px-5 py-4 font-mono text-xs uppercase tracking-widest text-zinc-400 md:grid-cols-3">
         <p data-fade>{profile.role}</p>
         <p data-fade className="normal-case tracking-normal text-zinc-300 md:text-sm">{profile.tagline}</p>
         <p data-fade className="flex items-center gap-2 md:justify-self-end">
